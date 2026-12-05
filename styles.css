@@ -673,6 +673,23 @@
             padding-left: 4px
         }
 
+        ol.tguide {
+            margin: 8px 0 12px;
+            padding-left: 24px;
+            font-size: 15px;
+            line-height: 1.6
+        }
+
+        ol.tguide li {
+            margin: 4px 0;
+            padding-left: 3px
+        }
+
+        ol.tguide li::marker {
+            color: var(--orange);
+            font-weight: 700
+        }
+
         footer {
             text-align: center;
             color: var(--mut);
