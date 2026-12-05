@@ -307,7 +307,7 @@ document.querySelectorAll('main h2').forEach(h => io.observe(h));
             paintHUD();
             saveGame('quiz');
             start.classList.add('leave');
-            setTimeout(() => renderQuestion(0), 260);
+            setTimeout(() => { if (start.isConnected) renderQuestion(0); }, 260);
         });
     }
 
@@ -444,9 +444,11 @@ document.querySelectorAll('main h2').forEach(h => io.observe(h));
         saveGame('quiz', { flipped: true });
 
         setTimeout(() => {
+            if (!card.isConnected) return;
             card.classList.add('flipped');
             confetti.celebrate(rect.left + rect.width / 2, rect.top + rect.height / 2);
             setTimeout(() => {
+                if (!card.isConnected) return;
                 card.classList.add('ready');
                 const next = card.querySelector('.tnext');
                 if (next) next.focus({ preventScroll: true });
@@ -459,6 +461,7 @@ document.querySelectorAll('main h2').forEach(h => io.observe(h));
         card.classList.add('leave');
 
         setTimeout(() => {
+            if (!card.isConnected) return;
             const last = i === TOTAL - 1;
             if (last) {
                 step = TOTAL;
@@ -518,7 +521,7 @@ document.querySelectorAll('main h2').forEach(h => io.observe(h));
             end.style.transition = 'opacity .28s ease, transform .28s ease';
             end.style.opacity = '0';
             end.style.transform = 'scale(.97) translateY(-8px)';
-            setTimeout(() => renderQuestion(0), 260);
+            setTimeout(() => { if (end.isConnected) renderQuestion(0); }, 260);
         });
 
         if (!quiet) {
