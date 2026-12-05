@@ -124,10 +124,50 @@
 
             <h2 id="actividad">Actividad interactiva: «¿Quién lidera el momento?»</h2>
             <p><b>Objetivo:</b> identificar qué proceso predomina en cada situación y descubrir cómo los otros dos lo
-                acompañan. <b>Reglas:</b> lee cada caso, elige una opción y revisa la explicación. Son 4 casos; no hay
-                penalización por intentar de nuevo.</p>
-            <div id="quiz"></div>
-            <div class="score" id="score">Aciertos: 0 / 4</div>
+                acompañan. <b>Reglas:</b> lee cada caso, elige una opción y gira la tarjeta para ver la explicación.
+                Son 4 casos; solo el primer intento cuenta como acierto, pero puedes reintentar sin penalización.
+                <b>Tu avance se guarda automáticamente en este navegador.</b></p>
+            <div class="trivia" id="trivia">
+                <div class="trivia-hud">
+                    <div class="trivia-steps" id="tsteps" aria-label="Progreso de la trivia"></div>
+                    <div class="trivia-score" id="score" aria-live="polite"></div>
+                    <button class="trivia-reset" id="treset" type="button" title="Reiniciar trivia"
+                        aria-label="Reiniciar trivia y borrar el progreso" hidden>↻</button>
+                </div>
+                <div class="trivia-stage" id="quiz"></div>
+            </div>
+
+            <h3>¿Cómo dialogan los procesos durante la trivia?</h3>
+            <p>Cada caso pone en marcha la tríada de forma encadenada. La <b>percepción</b> actúa como puerta de
+                entrada: el participante lee las pistas verbales de la situación y las organiza en una escena
+                significativa; sin esa captación no habría problema que resolver. La <b>motivación</b> aporta la energía
+                y la dirección del comportamiento: el reto, la curiosidad y el marcador sostienen la atención durante
+                los cuatro casos y orientan la conducta hacia la meta de acertar. La <b>inteligencia</b>, como proceso
+                superior, compara alternativas, inhibe la respuesta impulsiva, razona cuál proceso lidera y ajusta la
+                estrategia a partir de la retroalimentación.</p>
+            <div class="cols">
+                <div class="cd cd-p">
+                    <h4>👁️ Percepción · captar</h4>
+                    <p>Filtra y organiza los datos del caso: reconoce la tienda cerrada, la calle sin luz o el tono de
+                        voz. Determina qué información entra al sistema y con qué calidad.</p>
+                </div>
+                <div class="cd cd-m">
+                    <h4>⚡ Motivación · impulsar</h4>
+                    <p>Activa el interés y la persistencia: el desafío, el puntaje y las ganas de comprender mantienen
+                        el esfuerzo incluso cuando la respuesta no es inmediata.</p>
+                </div>
+                <div class="cd cd-i">
+                    <h4>🧠 Inteligencia · resolver</h4>
+                    <p>Integra la información percibida y la energía motivacional para analizar, elegir, corregir el
+                        error y transferir el aprendizaje a nuevas situaciones.</p>
+                </div>
+            </div>
+            <p>La actividad convierte el error en información: al fallar aparece una pista y no se pierde el intento,
+                lo que entrena la <b>autorregulación</b> y la <b>metacognición</b>. Cuando la tarjeta gira, la
+                explicación muestra que el proceso ganador nunca actúa solo, sino acompañado por los otros dos. Esa
+                misma lógica se replica en la vida diaria y en la práctica profesional: en una asamblea comunitaria, por
+                ejemplo, el psicólogo necesita captar señales (percepción), sostener el motivo de ayudar (motivación) y
+                diseñar una intervención razonada (inteligencia).</p>
 
             <h2 id="video">Video de elaboración propia</h2>
             <div class="vid">
