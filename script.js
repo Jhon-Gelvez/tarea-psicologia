@@ -9,11 +9,59 @@ $('#seg').addEventListener('click', e => {
     $('#v-dig').hidden = b.dataset.v !== 'dig';
 });
 
-/* ---------- Video ---------- */
-$('#vbtn').onclick = () => {
-    const m = $('#vurl').value.match(/(?:v=|youtu\.be\/|embed\/)([\w-]{11})/);
-    $('#vbox').innerHTML = m ? `<iframe src="https://www.youtube.com/embed/${m[1]}" allowfullscreen title="Video"></iframe>` : '<p>Enlace no válido.</p>';
-};
+/* ---------- Video guía: reproductor inline + modal ---------- */
+(() => {
+    const modal = $('#vmodal');
+    const modalVideo = $('#vmodal-video');
+    const mainVideo = $('#main-video');
+    if (!modal || !modalVideo) return;
+
+    let closing = false;
+
+    function openVideoModal() {
+        if (modal.open || closing) return;
+        if (mainVideo) mainVideo.pause();
+        modal.classList.remove('closing');
+        modal.showModal();
+        document.body.classList.add('vid-locked');
+        modalVideo.currentTime = 0;
+        const playing = modalVideo.play();
+        if (playing && playing.catch) playing.catch(() => { });
+    }
+
+    function closeVideoModal() {
+        if (!modal.open || closing) return;
+        closing = true;
+        modal.classList.add('closing');
+        setTimeout(() => {
+            modal.close();
+            modal.classList.remove('closing');
+            closing = false;
+        }, 180);
+    }
+
+    document.querySelectorAll('[data-video-open]').forEach(btn => {
+        btn.addEventListener('click', openVideoModal);
+    });
+
+    const closeBtn = modal.querySelector('.vid-modal-close');
+    if (closeBtn) closeBtn.addEventListener('click', closeVideoModal);
+
+    modal.addEventListener('click', e => {
+        if (e.target === modal) closeVideoModal();
+    });
+
+    modal.addEventListener('cancel', e => {
+        e.preventDefault();
+        closeVideoModal();
+    });
+
+    modal.addEventListener('close', () => {
+        document.body.classList.remove('vid-locked');
+        modalVideo.pause();
+        modalVideo.currentTime = 0;
+    });
+})();
 
 /* ---------- Tema ---------- */
 $('#theme').onclick = () => {

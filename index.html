@@ -33,6 +33,20 @@
                     href="#actividad">Actividad</a><a href="#video">Video</a><a href="#conclusiones">Conclusiones</a><a
                     href="#refs">Referencias</a>
             </div>
+            <button class="vid-thumb" type="button" data-video-open
+                aria-label="Reproducir el video Guía de la web en una ventana">
+                <span class="vid-thumb-media">
+                    <img src="assets/video-poster.jpg" alt="Miniatura del video Guía de la web">
+                    <span class="vid-thumb-shade" aria-hidden="true"></span>
+                    <span class="vid-thumb-play" aria-hidden="true">▶</span>
+                    <span class="vid-thumb-time" aria-hidden="true">1:30</span>
+                </span>
+                <span class="vid-thumb-txt">
+                    <span class="vid-thumb-kicker">Video guía</span>
+                    <b>Guía de la web</b>
+                    <small>Recorrido por la wiki</small>
+                </span>
+            </button>
         </aside>
 
         <main class="box">
@@ -176,12 +190,15 @@
                 que la conducta se organiza en contexto.</p>
 
             <h2 id="video">Video de elaboración propia</h2>
-            <div class="vid">
-                <p class="vid-intro">Pega aquí el enlace de tu video (YouTube) para incrustarlo.</p><input id="vurl"
-                    placeholder="https://www.youtube.com/watch?v=..." aria-label="Enlace del video"><button
-                    id="vbtn">Incrustar</button>
-                <div id="vbox"></div>
-            </div>
+            <figure class="vid-embed">
+                <video id="main-video" controls playsinline preload="metadata" poster="assets/video-poster.jpg">
+                    <source src="assets/tarea%20elkin.mp4" type="video/mp4">
+                    Tu navegador no puede reproducir este video.
+                    <a href="assets/tarea%20elkin.mp4">Descárgalo aquí</a>.
+                </video>
+                <figcaption><b>Guía de la web:</b> recorrido por la wiki y por la actividad interactiva.
+                    Duración: 1:30 min.</figcaption>
+            </figure>
 
             <h2 id="conclusiones">Conclusiones</h2>
             <p>Percepción, motivación e inteligencia funcionan como un sistema: captar sin motivo no moviliza, motivar
@@ -229,6 +246,23 @@
         </aside>
     </div>
     <footer>Wiki académica · Fase 5 · Procesos Psicológicos · UNAD</footer>
+
+    <dialog class="vid-modal" id="vmodal" aria-labelledby="vmodal-title">
+        <div class="vid-modal-panel">
+            <div class="vid-modal-bar">
+                <div class="vid-modal-head">
+                    <span class="vid-modal-kicker">Video guía</span>
+                    <p id="vmodal-title">Guía de la web · Recorrido por la wiki</p>
+                </div>
+                <button class="vid-modal-close" type="button" aria-label="Cerrar el video">✕</button>
+            </div>
+            <video id="vmodal-video" controls playsinline preload="metadata" poster="assets/video-poster.jpg">
+                <source src="assets/tarea%20elkin.mp4" type="video/mp4">
+                Tu navegador no puede reproducir este video.
+            </video>
+        </div>
+    </dialog>
+
     <script src="script.js"></script>
 </body>
 

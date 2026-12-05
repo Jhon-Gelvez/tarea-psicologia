@@ -382,40 +382,254 @@
             font-size: 15px
         }
 
-        .vid {
-            border: 1px dashed var(--blue);
-            border-radius: 10px;
-            padding: 16px;
-            text-align: center;
-            font-family: system-ui, sans-serif;
-            background: var(--soft)
+        .vid-embed {
+            margin: 10px 0 0;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            overflow: hidden;
+            background: #0b1220
         }
 
-        .vid input {
-            width: min(100%, 420px);
-            padding: 7px 12px;
-            border: 1px solid var(--line);
-            border-radius: 999px;
+        .vid-embed video {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 1348 / 594;
+            background: #000
+        }
+
+        .vid-embed figcaption {
+            padding: 9px 13px;
+            border-top: 1px solid var(--line);
             background: var(--card);
+            color: var(--mut);
+            font: 13px/1.5 system-ui, sans-serif
+        }
+
+        .vid-embed figcaption b {
             color: var(--ink)
         }
 
-        .vid button {
-            border: 0;
-            background: var(--orange);
-            color: #fff;
-            border-radius: 999px;
-            padding: 7px 16px;
+        .vid-thumb {
+            display: block;
+            width: 100%;
+            margin-top: 12px;
+            padding: 0;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: var(--card);
+            color: var(--ink);
+            font-family: system-ui, sans-serif;
+            text-align: left;
             cursor: pointer;
-            margin-left: 4px
+            overflow: hidden;
+            box-shadow: 0 2px 0 rgba(18, 63, 115, .04);
+            transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease
         }
 
-        .vid iframe {
+        .vid-thumb:hover {
+            border-color: var(--blue);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px -16px rgba(18, 63, 115, .55)
+        }
+
+        .vid-thumb:focus-visible {
+            outline: 2px solid var(--orange);
+            outline-offset: 3px
+        }
+
+        .vid-thumb-media {
+            position: relative;
+            display: block;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            background: #0b1220
+        }
+
+        .vid-thumb-media img {
+            display: block;
             width: 100%;
-            aspect-ratio: 16/9;
-            border: 1px solid var(--line);
-            border-radius: 10px;
-            margin-top: 10px
+            height: 100%;
+            object-fit: cover;
+            object-position: 22% center;
+            transition: transform .45s ease, filter .3s ease
+        }
+
+        .vid-thumb:hover .vid-thumb-media img {
+            filter: saturate(1.1);
+            transform: scale(1.05)
+        }
+
+        .vid-thumb-shade {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(7, 14, 25, .05) 25%, rgba(7, 14, 25, .72))
+        }
+
+        .vid-thumb-play {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            display: grid;
+            place-items: center;
+            width: 42px;
+            height: 42px;
+            padding-left: 3px;
+            border-radius: 50%;
+            background: rgba(242, 106, 42, .94);
+            color: #fff;
+            font-size: 15px;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 8px 18px -6px rgba(0, 0, 0, .55);
+            transition: transform .2s ease;
+            animation: thumbPulse 2.4s ease-out infinite
+        }
+
+        .vid-thumb:hover .vid-thumb-play {
+            transform: translate(-50%, -50%) scale(1.1)
+        }
+
+        .vid-thumb-time {
+            position: absolute;
+            right: 7px;
+            bottom: 6px;
+            padding: 2px 6px;
+            border-radius: 5px;
+            background: rgba(0, 0, 0, .68);
+            color: #fff;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .03em
+        }
+
+        .vid-thumb-txt {
+            display: block;
+            padding: 9px 11px 11px
+        }
+
+        .vid-thumb-kicker {
+            display: block;
+            color: var(--to);
+            font-size: 9.5px;
+            font-weight: 800;
+            letter-spacing: .14em;
+            text-transform: uppercase
+        }
+
+        .vid-thumb-txt b {
+            display: block;
+            margin-top: 1px;
+            color: var(--ink);
+            font-size: 14px;
+            line-height: 1.25
+        }
+
+        .vid-thumb-txt small {
+            display: block;
+            margin-top: 1px;
+            color: var(--mut);
+            font-size: 11.5px
+        }
+
+        .vid-modal {
+            width: min(1040px, calc(100vw - 32px));
+            max-width: none;
+            max-height: calc(100vh - 32px);
+            margin: auto;
+            padding: 0;
+            border: 1px solid rgba(255, 255, 255, .14);
+            border-radius: 18px;
+            background: #0a111d;
+            color: #fff;
+            overflow: hidden;
+            box-shadow: 0 32px 80px -20px rgba(0, 0, 0, .8)
+        }
+
+        .vid-modal[open] {
+            animation: vidModalIn .32s cubic-bezier(.22, 1, .36, 1)
+        }
+
+        .vid-modal.closing {
+            animation: vidModalOut .18s ease forwards
+        }
+
+        .vid-modal::backdrop {
+            background: rgba(5, 10, 18, .74);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            animation: vidBackdropIn .25s ease
+        }
+
+        .vid-modal.closing::backdrop {
+            animation: vidBackdropOut .18s ease forwards
+        }
+
+        .vid-modal-panel {
+            display: flex;
+            flex-direction: column
+        }
+
+        .vid-modal-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 12px 14px 12px 18px;
+            border-bottom: 1px solid rgba(255, 255, 255, .1);
+            background: linear-gradient(90deg, rgba(31, 95, 168, .35), rgba(242, 106, 42, .22))
+        }
+
+        .vid-modal-kicker {
+            display: block;
+            color: #ffb27f;
+            font: 800 9.5px/1 system-ui, sans-serif;
+            letter-spacing: .16em;
+            text-transform: uppercase
+        }
+
+        .vid-modal-head p {
+            margin: 3px 0 0;
+            color: #fff;
+            font: 600 14.5px/1.25 system-ui, sans-serif
+        }
+
+        .vid-modal-close {
+            flex: none;
+            display: grid;
+            place-items: center;
+            width: 36px;
+            height: 36px;
+            border: 1px solid rgba(255, 255, 255, .25);
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .08);
+            color: #fff;
+            font: 700 15px system-ui, sans-serif;
+            cursor: pointer;
+            transition: background .2s ease, transform .2s ease
+        }
+
+        .vid-modal-close:hover {
+            background: rgba(242, 106, 42, .85);
+            transform: rotate(90deg)
+        }
+
+        .vid-modal-close:focus-visible {
+            outline: 2px solid #fff;
+            outline-offset: 2px
+        }
+
+        .vid-modal video {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-height: calc(100vh - 120px);
+            aspect-ratio: 1348 / 594;
+            background: #000;
+            object-fit: contain
+        }
+
+        body.vid-locked {
+            overflow: hidden
         }
 
         ol.ref {
@@ -444,6 +658,10 @@
                 position: static
             }
 
+            .vid-thumb {
+                max-width: 360px
+            }
+
             .hero .in {
                 grid-template-columns: 1fr
             }
@@ -453,10 +671,6 @@
             }
         }
     
-
-.vid-intro {
-    margin-top: 0
-}
 
 .theme-button {
     cursor: pointer;
@@ -1534,7 +1748,89 @@
     .tend-badge,
     .tstep.active,
     .tres-ico,
-    .tstar.on {
+    .tstar.on,
+    .vid-thumb-play {
         animation: none !important
+    }
+
+    .vid-thumb,
+    .vid-thumb-media img {
+        transition-duration: .01ms !important
+    }
+
+    .vid-modal[open],
+    .vid-modal.closing,
+    .vid-modal::backdrop {
+        animation-duration: .01ms !important;
+        animation-delay: 0s !important
+    }
+}
+
+@keyframes thumbPulse {
+
+    0% {
+        box-shadow: 0 8px 18px -6px rgba(0, 0, 0, .55), 0 0 0 0 rgba(242, 106, 42, .55)
+    }
+
+    70% {
+        box-shadow: 0 8px 18px -6px rgba(0, 0, 0, .55), 0 0 0 12px rgba(242, 106, 42, 0)
+    }
+
+    100% {
+        box-shadow: 0 8px 18px -6px rgba(0, 0, 0, .55), 0 0 0 0 rgba(242, 106, 42, 0)
+    }
+}
+
+@keyframes vidModalIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(.96)
+    }
+
+    to {
+        opacity: 1;
+        transform: none
+    }
+}
+
+@keyframes vidModalOut {
+    to {
+        opacity: 0;
+        transform: translateY(12px) scale(.97)
+    }
+}
+
+@keyframes vidBackdropIn {
+    from {
+        opacity: 0
+    }
+
+    to {
+        opacity: 1
+    }
+}
+
+@keyframes vidBackdropOut {
+    to {
+        opacity: 0
+    }
+}
+
+@media (max-width:640px) {
+    .vid-modal {
+        width: calc(100vw - 20px);
+        border-radius: 14px
+    }
+
+    .vid-modal-bar {
+        padding: 10px 10px 10px 13px
+    }
+
+    .vid-modal-head p {
+        font-size: 12.5px
+    }
+
+    .vid-modal video {
+        max-height: 62vh
     }
 }
